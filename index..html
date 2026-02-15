@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chocolate World</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#2b160b;
+color:white;
+text-align:center;
+}
+
+header{
+background:#4b240f;
+padding:20px;
+}
+
+.slideshow img{
+width:100%;
+max-height:300px;
+object-fit:cover;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.shop{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:#5c2d14;
+padding:15px;
+border-radius:12px;
+width:200px;
+animation:fade 1s ease;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:#ffb347;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+}
+
+.popup img{
+width:70%;
+border-radius:10px;
+}
+
+.popup span{
+position:absolute;
+top:20px;
+right:30px;
+font-size:30px;
+cursor:pointer;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍫 Chocolate World</h1>
+<p>Sweetness in every bite</p>
+</header>
+
+<div class="slideshow">
+<img id="slide" src="choco.jpg">
+</div>
+
+<h2>Gallery</h2>
+<div class="gallery">
+<img src="choco.jpg" onclick="zoom(this)">
+<img src="choco2.jpg" onclick="zoom(this)">
+<img src="choco3.jpeg" onclick="zoom(this)">
+<img src="choco4.jpeg" onclick="zoom(this)">
+<img src="choco5.jpeg" onclick="zoom(this)">
+</div>
+
+<h2>Chocolate Shop</h2>
+<div class="shop">
+<div class="card">
+<img src="choco.jpg">
+<h3>Dark Chocolate</h3>
+<button>Buy Now</button>
+</div>
+
+<div class="card">
+<img src="choco2.jpg">
+<h3>Milk Chocolate</h3>
+<button>Buy Now</button>
+</div>
+
+<div class="card">
+<img src="choco3.jpeg">
+<h3>Premium Bar</h3>
+<button>Buy Now</button>
+</div>
+</div>
+
+<div class="popup" id="popup">
+<span onclick="closeZoom()">✖</span>
+<img id="big">
+</div>
+
+<script>
+let images=["choco.jpg","choco2.jpg","choco3.jpeg","choco4.jpeg","choco5.jpeg"];
+let i=0;
+
+setInterval(()=>{
+i=(i+1)%images.length;
+document.getElementById("slide").src=images[i];
+},2000);
+
+function zoom(pic){
+document.getElementById("popup").style.display="flex";
+document.getElementById("big").src=pic.src;
+}
+
+function closeZoom(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
